@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontlines Edutech — Industry Mastery Fast Track</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Onest:wght@400;500;600;700;800;900&family=Sora:wght@400;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-start: #3B82F6;
+            --primary-end: #224C90;
+            --primary: var(--primary-start);
+            --primary-dark: var(--primary-end);
+            --primary-10: color-mix(in srgb, var(--primary-start), transparent 90%);
+            --primary-20: color-mix(in srgb, var(--primary-start), transparent 80%);
+            --primary-grad: linear-gradient(to right, var(--primary-start), var(--primary-end));
+            --primary-grad-b: linear-gradient(to bottom, var(--primary-start), var(--primary-end));
+
+            --success: #16A34A;
+            --danger: #EF4444;
+            --text-dark: #0F172A;
+            --text-mid: #10172E;
+            --text-muted: #64748B;
+            --text-light: #94A3B8;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --border: #E2E8F0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+            --font-inter: 'Inter', sans-serif;
+            --font-onest: 'Onest', sans-serif;
+            --font-sora: 'Sora', sans-serif;
+        }
+
+        [data-theme='alternate'] {
+            --primary-start: #FFC513;
+            --primary-end: #FBA00A;
+        }
+
+        [data-theme='purple'] {
+            --primary-start: #A855F7;
+            --primary-end: #7E22CE;
+        }
+
+        [data-theme='green'] {
+            --primary-start: #22C55E;
+            --primary-end: #15803D;
+        }
+
+        [data-theme='black'] {
+            --primary-start: #18181B;
+            --primary-end: #000000;
+        }
+
+        [data-theme='rose'] {
+            --primary-start: #F43F5E;
+            --primary-end: #BE123C;
+        }
+
+        [data-theme='cyan'] {
+            --primary-start: #06B6D4;
+            --primary-end: #0891B2;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 0.2s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-inter);
+            background: #fff;
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:active {
+            transform: translateY(1px) scale(0.96);
+            filter: brightness(0.9);
+        }
+
+        .hover-scale:active {
+            transform: scale(0.95);
+        }
+
+        .hover-lift:active {
+            transform: translateY(2px);
+        }
+
+        .gradient-text {
+            background: var(--primary-grad);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-interactive {
+            transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .card-interactive:active {
+            transform: scale(0.98);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Navbar Styles */
+        nav.scrolled {
+            top: 12px;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(24px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            font-family: var(--font-onest);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 8px 4px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-grad);
+            border-radius: 2px;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes glowRunner {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes marqueeRev {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shadow-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(234, 89, 12, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(234, 89, 12, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(234, 89, 12, 0);
+            }
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 2000;
+            padding: 100px 40px;
+            display: none;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        #mobile-menu.open {
+            display: flex;
+        }
+
+        /* Responsive Layouts */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 82px;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .desktop-only {
+                display: none !important;
+            }
+
+            .mobile-only {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div id="navbar-container"
+        style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: all 0.5s ease; padding: 0 82px;">
+        <nav id="main-nav"
+            style="margin: 0 auto; max-width: 1440px; height: 96px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; transition: all 0.5s ease;">
+            <!-- Logo Placeholder -->
+            <div style="font-family: var(--font-sora); font-weight: 900; font-size: 24px; color: var(--primary);">
+                FRONTLINES<span style="color: var(--text-dark);">.</span>
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="desktop-only"
+                style="display: flex; gap: 24px; align-items: center; padding: 6px 20px; border-radius: 50px;">
+                <a href="#home" class="nav-link">HOME</a>
+                <a href="#courses" class="nav-link">COURSES</a>
+                <a href="#workshops" class="nav-link">WORKSHOPS</a>
+                <a href="#hackathons" class="nav-link">HACKATHONS</a>
+                <a href="#about" class="nav-link">ABOUT</a>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button id="theme-toggle" class="hover-scale"
+                    style="width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+                <button class="desktop-only hover-scale"
+                    style="padding: 12px 28px; background: var(--primary-grad); border-radius: 16px; font-weight: 800; color: #fff; box-shadow: 0 4px 20px rgba(59,130,246,0.12);">JOIN
+                    COHORT</button>
+                <button id="menu-btn" class="mobile-only"
+                    style="display: none; background: none; border: none; padding: 10px;">
+                    <div style="width: 24px; height: 2px; background: var(--text-dark); margin-bottom: 6px;"></div>
+                    <div style="width: 18px; height: 2px; background: var(--text-dark);"></div>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu">
+        <button id="menu-close"
+            style="position: absolute; top: 32px; right: 32px; background: none; font-size: 24px;">✕</button>
+        <a href="#home" class="mobile-nav-link" style="font-size: 32px; font-weight: 800;">HOME</a>
+        <a href="#courses" class="mobile-nav-link" style="font-size: 32px; font-weight: 800;">COURSES</a>
+        <a href="#workshops" class="mobile-nav-link" style="font-size: 32px; font-weight: 800;">WORKSHOPS</a>
+        <a href="#hackathons" class="mobile-nav-link" style="font-size: 32px; font-weight: 800;">HACKATHONS</a>
+        <a href="#about" class="mobile-nav-link" style="font-size: 32px; font-weight: 800;">ABOUT</a>
+        <button
+            style="margin-top: auto; padding: 20px; border-radius: 20px; background: var(--primary-grad); color: #fff; font-weight: 800;">SIGN
+            UP NOW</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home"
+        style="margin-top: 60px; position: relative; width: 100%; min-height: 640px; overflow: hidden; background: #fff; padding: 60px 0 40px 0;">
+        <div style="position: absolute; inset: 0; z-index: 0;">
+            <div
+                style="position: absolute; top: -100px; right: -100px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(34,211,238,0.12) 0%, transparent 60%); filter: blur(100px);">
+            </div>
+            <div
+                style="position: absolute; bottom: -200px; left: -100px; width: 800px; height: 800px; background: radial-gradient(circle, rgba(129,140,248,0.08) 0%, transparent 60%); filter: blur(100px);">
+            </div>
+            <div
+                style="position: absolute; inset: 0; opacity: 0.03; background-image: linear-gradient(var(--text-light) 1px, transparent 1px), linear-gradient(90deg, var(--text-light) 1px, transparent 1px); background-size: 40px 40px;">
+            </div>
+        </div>
+
+        <div class="container" style="position: relative; z-index: 10; text-align: center;">
+            <div
+                style="display: inline-flex; align-items: center; gap: 10px; background: var(--bg-light); border: 1px solid rgba(0,0,0,0.05); border-radius: 50px; padding: 8px 20px; margin-bottom: 32px; animation: float 4s ease-in-out infinite;">
+                <span
+                    style="width: 8px; height: 8px; background: var(--primary); border-radius: 50%; box-shadow: 0 4px 20px rgba(59,130,246,0.12);"></span>
+                <span
+                    style="font-size: 12px; font-weight: 800; color: var(--text-dark); letter-spacing: 1px; text-transform: uppercase;">Batch
+                    2026 Now Enrolling</span>
+            </div>
+
+            <h1
+                style="font-family: var(--font-sora); font-weight: 900; font-size: 88px; line-height: 1.1; color: var(--text-dark); margin: 0 auto; letter-spacing: -0.05em; max-width: 1000px;">
+                Your Fast Track to <br>
+                <span class="gradient-text">Industry Mastery.</span>
+            </h1>
+
+            <p
+                style="font-size: 22px; line-height: 1.6; color: var(--text-muted); margin-top: 32px; max-width: 680px; margin-left: auto; margin-right: auto;">
+                Skip the random tutorials. Join structured cohorts designed by engineers from top tech companies to get
+                you hired.
+            </p>
+
+            <div style="margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+                <div
+                    style="width: 100%; max-width: 640px; height: 72px; background: #fff; border-radius: 24px; border: 1.5px solid rgba(0,0,0,0.08); display: flex; align-items: center; padding: 0 24px; gap: 16px; box-shadow: 0 30px 60px -15px rgba(0,0,0,0.08);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                        stroke-width="3">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input type="text" placeholder="What do you want to learn today?"
+                        style="border: none; outline: none; flex: 1; font-size: 18px; font-weight: 600; color: var(--text-dark); background: transparent;">
+                    <button class="desktop-only"
+                        style="height: 48px; padding: 0 24px; background: var(--primary-grad); border-radius: 14px; color: #fff; font-weight: 800;">Search
+                        Mastery</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">Trusted by</span>
+                    <div style="display: flex; gap: -8px;">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop"
+                            style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff;">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
+                            style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px;">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&h=100&fit=crop"
+                            style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px;">
+                    </div>
+                    <span style="font-size: 13px; font-weight: 800; color: var(--text-dark);">12k+ Global
+                        Students</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcement Bar -->
+    <div
+        style="width: 100%; background: #0D0D1F; position: relative; overflow: hidden; z-index: 20; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div
+            style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent 0%, var(--primary) 50%, transparent 100%); opacity: 0.8; animation: glowRunner 3s linear infinite;">
+        </div>
+        <div class="container"
+            style="padding: 14px 40px; display: flex; align-items: center; justify-content: center; gap: 48px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div
+                    style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                    🎉</div>
+                <p style="margin: 0; font-size: 15px; font-weight: 700; color: #fff;">
+                    Limited Offer: <span style="color: var(--primary); font-weight: 900;">Use Code</span>
+                    <span
+                        style="background: var(--primary-grad); padding: 4px 12px; border-radius: 8px; margin: 0 8px; color: #fff; font-weight: 900; font-size: 13px;">HOLI25</span>
+                    <span style="color: rgba(255,255,255,0.7); font-weight: 500;">for 25% OFF</span>
+                </p>
+            </div>
+            <div class="desktop-only" style="display: flex; align-items: center; gap: 32px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span
+                        style="width: 6px; height: 6px; background: #EF4444; border-radius: 50%; animation: pulse 1.5s infinite;"></span>
+                    <p
+                        style="margin: 0; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px;">
+                        Ends in 48h</p>
+                </div>
+                <button class="hover-scale"
+                    style="background: var(--primary-grad); padding: 10px 24px; border-radius: 12px; font-size: 14px; font-weight: 800; color: #fff;">CLAIM
+                    DISCOUNT →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <section id="courses" style="background: var(--bg-white); padding: 60px 0; position: relative;">
+        <div class="container">
+            <div
+                style="margin-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;">
+                <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <span class="gradient-text"
+                            style="font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;">TOP
+                            PROGRAMS</span>
+                        <div style="width: 40px; height: 2px; background: var(--primary-grad); border-radius: 2px;">
+                        </div>
+                    </div>
+                    <h2
+                        style="font-family: var(--font-sora); font-size: 54px; font-weight: 800; line-height: 1.2; color: var(--text-dark); margin: 0; letter-spacing: -0.03em;">
+                        Master the Future. <br> Built by Industry.</h2>
+                </div>
+                <div class="desktop-only" style="display: flex; gap: 12px; margin-bottom: 8px;">
+                    <button onclick="scrollCourses('left')" class="hover-scale"
+                        style="width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M19 12H5m7-7-7 7 7 7" />
+                        </svg>
+                    </button>
+                    <button onclick="scrollCourses('right')" class="hover-scale"
+                        style="width: 56px; height: 56px; border-radius: 50%; background: var(--primary-grad); color: #fff; display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M5 12h14m-7-7 7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="course-scroll"
+                style="display: flex; gap: 32px; overflow-x: auto; padding-bottom: 40px; scrollbar-width: none; -ms-overflow-style: none; scroll-snap-type: x mandatory;">
+                <!-- Course Cards generated by JS or static -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshops Section -->
+    <section id="workshops" style="background: var(--bg-light); padding: 80px 0; overflow: hidden;">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <span class="gradient-text"
+                            style="font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;">Learning
+                            Events</span>
+                        <div style="width: 40px; height: 2px; background: var(--primary-grad); border-radius: 2px;">
+                        </div>
+                    </div>
+                    <h2
+                        style="font-family: var(--font-sora); font-weight: 800; font-size: 54px; color: var(--text-dark); margin: 0;">
+                        Join the live <br> conversation.</h2>
+                </div>
+                <p style="font-size: 18px; color: var(--text-muted); max-width: 400px; text-align: right;">Interactive
+                    sessions with industry leaders to give you the edge in today's competitive market.</p>
+            </div>
+
+            <div id="workshops-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+                <!-- Workshop items -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Section (Revamped to 2x2 Grid) -->
+    <section id="values" style="background: #FDFDFF; padding: 100px 0; position: relative; overflow: hidden;">
+        <!-- Background Decorative Grid -->
+        <div style="position: absolute; inset: 0; background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.03) 1px, transparent 0); background-size: 40px 40px; opacity: 0.5;"></div>
+
+        <div class="container" style="position: relative; z-index: 1;">
+            <!-- Revamped Header -->
+            <div style="text-align: center; margin-bottom: 80px;">
+                <div style="display: inline-flex; padding: 8px 16px; background: rgba(59,130,246,0.08); border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(59,130,246,0.15);">
+                    <span style="font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 2px; text-transform: uppercase;">THE FRONTLINES WAY</span>
+                </div>
+                <h2 style="font-family: var(--font-sora); font-size: 72px; font-weight: 900; color: var(--text-dark); margin: 0 0 24px 0; letter-spacing: -0.05em; line-height: 1;">
+                    Pure Value. <span class="gradient-text">No Fluff.</span></h2>
+                <p style="font-size: 20px; color: var(--text-muted); max-width: 680px; margin: 0 auto; line-height: 1.6; font-weight: 500;">
+                    Everything you need to go from zero to hired. No vague promises, just a verified, high-fidelity path.</p>
+            </div>
+
+            <div id="values-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;">
+                <!-- Value items rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Hackathon Section -->
+    <section id="hackathons"
+        style="background: var(--bg-light); padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05);">
+        <div class="container">
+            <div style="margin-bottom: 40px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <span
+                        style="font-size: 12px; font-weight: 800; color: var(--primary); letter-spacing: 1.2px; text-transform: uppercase;">Professional
+                        Arena</span>
+                    <div style="width: 30px; height: 1.5px; background: rgba(0,0,0,0.1);"></div>
+                </div>
+                <h2 style="font-family: var(--font-sora); font-weight: 700; font-size: 40px; color: var(--text-dark);">
+                    Build at scale. <span class="gradient-text">Compete with intent.</span></h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;">
+                <div
+                    style="grid-column: span 8; background: #fff; border-radius: 24px; padding: 40px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.04);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; border-bottom: 1px solid #F1F5F9; padding-bottom: 24px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div
+                                style="width: 8px; height: 8px; background: #EA580C; border-radius: 50%; animation: shadow-glow 1.5s infinite;">
+                            </div>
+                            <span
+                                style="font-size: 11px; font-weight: 800; color: #EA580C; text-transform: uppercase;">Live
+                                Competition</span>
+                        </div>
+                        <div id="countdown" style="display: flex; gap: 12px;"></div>
+                    </div>
+                    <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 16px;">Java Full-Stack <br> 48h
+                        Engineering Sprint</h3>
+                    <p style="font-size: 16px; color: var(--text-muted); max-width: 600px; margin-bottom: 40px;">
+                        Architect a scalable microservices cluster and deploy using modern CI/CD patterns to win direct
+                        referrals.</p>
+                    <div
+                        style="background: var(--bg-light); border-radius: 20px; padding: 20px 28px; display: flex; gap: 32px; align-items: center;">
+                        <div>
+                            <p style="font-size: 9px; font-weight: 800; color: var(--text-light);">POOL PRIZE</p>
+                            <p style="font-size: 16px; font-weight: 700;">₹50,000</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 9px; font-weight: 800; color: var(--text-light);">INVITES</p>
+                            <p style="font-size: 16px; font-weight: 700;">OPEN</p>
+                        </div>
+                        <button
+                            style="margin-left: auto; padding: 14px 32px; background: var(--text-dark); color: #fff; border-radius: 12px; font-weight: 800;">JOIN
+                            TOURNAMENT</button>
+                    </div>
+                </div>
+                <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 24px;">
+                    <div
+                        style="background: #fff; padding: 24px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.05);">
+                        <h4 style="font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 20px;">
+                            Active Rankings <span style="color: var(--primary); float: right;">LIVE</span></h4>
+                        <div id="leaderboard" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                    </div>
+                    <div style="background: var(--primary-grad); padding: 28px; border-radius: 24px; color: #fff;">
+                        <h4 style="font-size: 18px; font-weight: 800; margin-bottom: 10px;">Career Accelerator</h4>
+                        <p style="font-size: 13px; opacity: 0.9;">Top performers bypass screening for direct interviews
+                            with our unicorn hiring partners.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: var(--primary-grad); padding: 80px 0; overflow: hidden; color: #fff;">
+        <div class="container">
+            <div style="display: flex; gap: 60px; align-items: center;">
+                <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                        <span
+                            style="font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.7); letter-spacing: 1.5px; text-transform: uppercase;">Our
+                            Story</span>
+                        <div style="width: 40px; height: 2px; background: rgba(255,255,255,0.3);"></div>
+                    </div>
+                    <h2
+                        style="font-family: var(--font-sora); font-size: 54px; font-weight: 800; margin-bottom: 32px; letter-spacing: -0.03em;">
+                        Building the future of <br> learning together.</h2>
+                    <p
+                        style="font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.85); margin-bottom: 48px; max-width: 540px;">
+                        We believe that education should be as dynamic as the technology it teaches. Our mission is to
+                        dismantle the barriers between traditional learning and career success.</p>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Mission Card: Soft Glass Inner Glow -->
+                        <div
+                            style="background: rgba(255,255,255,0.95); padding: 28px; border-radius: 24px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.12), inset 0 0 15px rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.4); backdrop-filter: blur(8px); position: relative;">
+                            <h5
+                                style="margin-bottom: 8px; font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 1.5px;">
+                                OUR MISSION</h5>
+                            <p
+                                style="margin: 0; font-size: 15px; font-weight: 600; color: var(--text-dark); line-height: 1.6;">
+                                To bridge the talent gap by providing industry-vetted technical education.</p>
+                        </div>
+                        <!-- Vision Card: Soft Glass Inner Glow (Themed) -->
+                        <div
+                            style="background: rgba(255,255,255,0.95); padding: 28px; border-radius: 24px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.12), inset 0 0 15px rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.4); backdrop-filter: blur(8px); transform: translateY(-2px); position: relative;">
+                            <h5
+                                style="margin-bottom: 8px; font-size: 11px; font-weight: 800; color: #8B5CF6; letter-spacing: 1.5px;">
+                                OUR VISION</h5>
+                            <p
+                                style="margin: 0; font-size: 15px; font-weight: 600; color: var(--text-dark); line-height: 1.6;">
+                                To create a world where your career is limited only by your ambition.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Founder Feature Redesign -->
+                <div class="flex-1 desktop-only" style="flex: 1; display: flex; justify-content: center; position: relative;">
+                    <!-- Glow Background -->
+                    <div style="position: absolute; top: 10%; left: 10%; right: 10%; bottom: 10%; background: var(--primary-grad); filter: blur(100px); opacity: 0.3; border-radius: 50%;"></div>
+                    
+                    <div style="width: 440px; height: 560px; position: relative; z-index: 1;">
+                        <!-- Main Image Container -->
+                        <div style="width: 100%; height: 100%; border-radius: 48px; border: 8px solid rgba(255,255,255,0.15); box-shadow: 0 50px 100px -20px rgba(0,0,0,0.4); overflow: hidden; position: relative;">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&h=1200&fit=crop" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);" class="founder-img" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            <!-- Overlay Shade -->
+                            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 40%);"></div>
+                        </div>
+
+                        <!-- Floating Title Card (Refined & Compact) -->
+                        <div style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 75%; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); padding: 20px 24px; border-radius: 24px; border: 1.5px solid rgba(255,255,255,0.6); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.18); text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                <div>
+                                    <h4 style="margin: 0; font-family: var(--font-sora); font-size: 18px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.01em;">Chandan Jha</h4>
+                                    <p style="margin: 2px 0 0; font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.8px;">Founder, Frontlines Media</p>
+                                </div>
+                                <div style="width: 36px; height: 36px; background: rgba(10, 102, 194, 0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                </div>
+                            </div>
+                            <div style="height: 1px; background: rgba(0,0,0,0.05); margin: 12px 0;"></div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="display: inline-flex; width: 5px; height: 5px; background: var(--success); border-radius: 50%;"></span>
+                                <span style="font-size: 10px; font-weight: 750; color: var(--text-muted); opacity: 0.8;">Empowering 1Million+ Students</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials"
+        style="background: var(--bg-light); padding: 80px 0; overflow: hidden; position: relative;">
+        <div class="container" style="text-align: center; margin-bottom: 40px;">
+            <span class="gradient-text"
+                style="font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;">Success
+                Feed</span>
+            <h2 style="font-family: var(--font-sora); font-size: 54px; font-weight: 800; margin-top: 12px;">Real
+                stories, high velocity.</h2>
+        </div>
+        <div style="position: relative;">
+            <div id="marquee-1"
+                style="display: flex; gap: 24px; padding: 12px 0; width: max-content; animation: marquee 40s linear infinite;">
+            </div>
+            <div id="marquee-2"
+                style="display: flex; gap: 24px; padding: 12px 0; width: max-content; animation: marqueeRev 40s linear infinite;">
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" style="background: #fff; padding: 80px 0; border-top: 1px solid var(--border);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <span class="gradient-text"
+                    style="font-size: 12px; font-weight: 800; text-transform: uppercase;">Resources & FAQ</span>
+                <h2 style="font-family: var(--font-sora); font-size: 48px; font-weight: 800; margin-top: 12px;">Got
+                    questions? <span class="gradient-text">Answers here.</span></h2>
+            </div>
+            <div style="display: flex; gap: 40px;">
+                <div id="faq-list" style="flex: 1.2; display: flex; flex-direction: column; gap: 8px;"></div>
+                <div id="faq-answer-box"
+                    style="flex: 1.8; background: #fff; padding: 48px; border-radius: 32px; border: 1px solid rgba(0,0,0,0.03); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.06);">
+                    <div id="faq-content"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: #05050A; padding: 60px 0; color: #fff; position: relative; border-top: 2px solid rgba(59,130,246,0.2);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 60px; margin-bottom: 60px;">
+                <div style="grid-column: span 4;">
+                    <h2 style="font-family: var(--font-sora); color: var(--primary); margin-bottom: 24px;">FRONTLINES
+                    </h2>
+                    <p style="color: rgba(255,255,255,0.6); margin-bottom: 32px;">Bridging the gap between classroom
+                        theory and industry-grade engineering mastery. Master the tech that matters.</p>
+                    <div style="display: flex; gap: 16px;" id="socials"></div>
+                </div>
+                <div style="grid-column: span 8; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+                    <div>
+                        <h4 style="font-size: 12px; margin-bottom: 24px; color: #fff;">PROGRAMS</h4>
+                        <div id="footer-programs"></div>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 12px; margin-bottom: 24px; color: #fff;">EVENTS</h4>
+                        <div id="footer-events"></div>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 12px; margin-bottom: 24px; color: #fff;">COMPANY</h4>
+                        <div id="footer-company"></div>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 40px; display: flex; justify-content: space-between;">
+                <p style="font-size: 13px; color: rgba(255,255,255,0.3);">© 2026 FRONTLINES EDUTECH.</p>
+                <p class="gradient-text" style="font-size: 11px; font-weight: 900; letter-spacing: 2px;">REGISTERED IN
+                    INDIA</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data ---
+        const courses = [
+            { title: 'Full-Stack Web Development Bootcamp', tag: 'Web Development', duration: '12 Weeks', lessons: '42 Lessons', live: true, price: '₹24,999', img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop' },
+            { title: 'Advanced React & System Design', tag: 'Frontend', duration: '8 Weeks', lessons: '36 Lessons', live: true, price: '₹14,999', img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop' },
+            { title: 'Backend Engineering with Node.js', tag: 'Backend', duration: '10 Weeks', lessons: '38 Lessons', live: false, price: '₹18,999', img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop' },
+            { title: 'Mobile App Architecture (Flutter)', tag: 'Mobile', duration: '12 Weeks', lessons: '44 Lessons', live: true, price: '₹19,999', img: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop' },
+            { title: 'Cloud Infrastructure & DevOps', tag: 'Cloud', duration: '10 Weeks', lessons: '40 Lessons', live: true, price: '₹21,999', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop' },
+            { title: 'UI/UX Design Mastery', tag: 'Design', duration: '6 Weeks', lessons: '30 Lessons', live: false, price: '₹12,999', img: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=600&h=400&fit=crop' },
+        ];
+
+        const workshops = [
+            { tag: 'CV & ATS', title: 'Resume Building Workshop', desc: 'Master the art of ATS-friendly resumes and get noticed by top tech recruiters.', date: 'Sat, 29 Mar', time: '10:00 AM IST', live: true, color: '#3B82F6' },
+            { tag: 'REACT', title: 'Modern Frontend Mastery', desc: 'Deep dive into React 19 features and building scalable component architectures.', date: 'Sun, 30 Mar', time: '11:00 AM IST', live: false, color: '#818CF8' },
+            { tag: 'CAREER', title: 'Tech Career Navigator', desc: 'Plan your 90-day roadmap to landing a high-paying software engineering role.', date: 'Tue, 1 Apr', time: '6:00 PM IST', live: false, color: '#EA580C' },
+        ];
+
+        const testimonials = [
+            { name: 'Adhithya Raju', role: 'SDE @ Wipro', quote: 'The structured curriculum made all the difference. Career-defining role in 12 weeks.', hike: '60% Hike', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop' },
+            { name: 'Sruthi Mahima', role: 'Frontend @ Amazon', quote: 'Dream role secured in 90 days. Unmatched support.', hike: 'Hired', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop' },
+            { name: 'Siddharth Rao', role: 'Dev @ Google', quote: 'Best investment. Mentorship that actually stays with you.', hike: 'Top Tier', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop' },
+            { name: 'Laya Lakshmi', role: 'Backend @ MS', quote: 'Projects built here are the highlight of my portfolio.', hike: '40% Growth', img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop' },
+        ];
+
+        const faqs = [
+            { q: 'How much do the courses cost?', a: 'Our cohorts are priced between ₹4,999 – ₹24,999. We offer flexible EMI options and merit-based scholarships for qualifying builders.' },
+            { q: 'What is the commitment required?', a: 'Expect 6-8 hours per week of high-velocity learning. This includes live builds, project sprints, and peer-to-peer code reviews.' },
+            { q: 'Do you provide verified placements?', a: 'Yes. Our Career Pipeline includes direct referrals to FAANG, resume surgery, and mock interviews.' },
+            { q: 'What if I miss a live session?', a: 'Every session is recorded in 4K and uploaded within 2 hours. 24/7 mentor bots are available.' },
+        ];
+
+        // --- Logic ---
+
+        // Theme Toggle
+        const themes = ['default', 'alternate', 'purple', 'green', 'black', 'rose', 'cyan'];
+        let currentTheme = localStorage.getItem('app-theme') || 'default';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const idx = themes.indexOf(currentTheme);
+            currentTheme = themes[(idx + 1) % themes.length];
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('app-theme', currentTheme);
+        });
+
+        // Mobile Menu
+        document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.add('open'));
+        document.getElementById('menu-close').addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+
+        // Scroll Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            const navCont = document.getElementById('navbar-container');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+                navCont.style.top = '12px';
+            } else {
+                nav.classList.remove('scrolled');
+                navCont.style.top = '0px';
+            }
+        });
+
+        // Render Courses
+        const courseScroll = document.getElementById('course-scroll');
+        courses.forEach(c => {
+            const card = document.createElement('div');
+            card.className = 'card-interactive';
+            card.style = `width: 320px; flex-shrink: 0; background: #fff; border-radius: 32px; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); scroll-snap-align: start; box-shadow: 0 10px 30px rgba(0,0,0,0.05);`;
+            card.innerHTML = `
+                <div style="height: 180px; position: relative;">
+                    <img src="${c.img}" style="width: 100%; height: 100%; object-fit: cover;">
+                    ${c.live ? `<div style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.9); padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 800; display: flex; align-items: center; gap: 4px;"><span style="width: 6px; height: 6px; background: var(--success); border-radius: 50%; animation: pulse 1.5s infinite;"></span>LIVE</div>` : ''}
+                </div>
+                <div style="padding: 24px;">
+                    <span style="font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 1px;">${c.tag.toUpperCase()}</span>
+                    <h3 style="font-family: var(--font-sora); font-size: 18px; margin: 12px 0;">${c.title}</h3>
+                    <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                        <span style="background: var(--bg-light); padding: 4px 10px; border-radius: 8px; font-size: 12px; color: var(--text-muted);">${c.duration}</span>
+                        <span style="background: var(--bg-light); padding: 4px 10px; border-radius: 8px; font-size: 12px; color: var(--text-muted);">${c.lessons}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 16px;">
+                        <span style="font-size: 18px; font-weight: 800;">${c.price}</span>
+                        <button style="background: var(--primary-grad); color: #fff; padding: 8px 16px; border-radius: 10px; font-weight: 700;">Join Now</button>
+                    </div>
+                </div>
+            `;
+            courseScroll.appendChild(card);
+        });
+
+        window.scrollCourses = (dir) => {
+            const offset = dir === 'right' ? 352 : -352;
+            courseScroll.scrollBy({ left: offset, behavior: 'smooth' });
+        };
+
+        // Render Workshops
+        const workshopsGrid = document.getElementById('workshops-grid');
+        workshops.forEach(w => {
+            const card = document.createElement('div');
+            card.className = 'card-interactive';
+            card.style = `background: #fff; border-radius: 32px; padding: 32px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.02); display: flex; flex-direction: column;`;
+            card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <span style="background: ${w.color}15; color: ${w.color}; padding: 4px 12px; border-radius: 10px; font-size: 11px; font-weight: 800;">${w.tag}</span>
+                    ${w.live ? `<div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 1.5s infinite;"></span><span style="font-size: 10px; font-weight: 800; color: var(--success);">LIVE</span></div>` : ''}
+                </div>
+                <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px;">${w.title}</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 32px; flex: 1;">${w.desc}</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 24px;">
+                    <div><p style="font-size: 13px; font-weight: 700;">${w.date}</p><p style="font-size: 11px; color: var(--text-muted);">${w.time}</p></div>
+                    <button style="width: 44px; height: 44px; border-radius: 12px; background: ${w.live ? 'var(--primary-grad)' : 'var(--bg-light)'}; display: flex; align-items: center; justify-content: center; color: ${w.live ? '#fff' : 'var(--text-dark)'};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+                </div>
+            `;
+            workshopsGrid.appendChild(card);
+        });
+
+        // Render Values
+        const valuesList = document.getElementById('values-list');
+        const valueData = [
+            { num: '01', title: 'Structured Mastery', desc: 'Not a random dump of videos. A clear sequence with milestones.', color: '#3B82F6' },
+            { num: '02', title: 'Hands-on Engine', desc: 'Real enterprise-grade assignments that power your portfolio.', color: '#818CF8' },
+            { num: '03', title: 'Mentor Network', desc: 'Direct access to engineers at top companies.', color: '#10B981' },
+            { num: '04', title: 'Career Pipeline', desc: 'Warm introductions and rigorous preparation.', color: '#EA580C' },
+        ];
+        valueData.forEach((v, i) => {
+            const div = document.createElement('div');
+            div.style = `display: flex; align-items: center; gap: 60px; flex-direction: ${i % 2 === 0 ? 'row' : 'row-reverse'}; opacity: 0.9;`;
+            div.innerHTML = `
+                <div style="flex: 1; text-align: ${i % 2 === 0 ? 'right' : 'left'};">
+                    <h3 style="font-size: 32px; font-weight: 900; margin-bottom: 16px;">${v.title}</h3>
+                    <p style="font-size: 18px; color: var(--text-muted);">${v.desc}</p>
+                </div>
+                <div style="width: 64px; height: 64px; background: #fff; border: 3px solid #F1F5F9; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: ${v.color}; flex-shrink: 0; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">${v.num}</div>
+                <div style="flex: 1; height: 180px; background: var(--bg-light); border-radius: 40px; border: 1px solid rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 80%; height: 12px; background: ${v.color}15; border-radius: 10px; overflow: hidden;"><div style="width: ${25 * (i + 1)}%; height: 100%; background: ${v.color};"></div></div>
+                </div>
+            `;
+            valuesList.appendChild(div);
+        });
+
+        // Countdown Hackathon
+        const countdownEl = document.getElementById('countdown');
+        let timeLeft = { d: 2, h: 14, m: 38, s: 55 };
+        const updateCountdown = () => {
+            if (timeLeft.s > 0) timeLeft.s--;
+            else { timeLeft.s = 59; if (timeLeft.m > 0) timeLeft.m--; else { timeLeft.m = 59; if (timeLeft.h > 0) timeLeft.h--; else { timeLeft.h = 23; if (timeLeft.d > 0) timeLeft.d--; } } }
+            countdownEl.innerHTML = `
+                ${[{ v: timeLeft.d, l: 'DAYS' }, { v: timeLeft.h, l: 'HRS' }, { v: timeLeft.m, l: 'MINS' }, { v: timeLeft.s, l: 'SECS' }].map(p => `
+                    <div style="text-align: center;"><div style="font-size: 22px; font-weight: 900;">${String(p.v).padStart(2, '0')}</div><div style="font-size: 9px; font-weight: 800; color: var(--text-light);">${p.l}</div></div>
+                `).join('')}
+            `;
+        };
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // FAQ Logic
+        const faqList = document.getElementById('faq-list');
+        const faqContent = document.getElementById('faq-content');
+        faqs.forEach((f, i) => {
+            const btn = document.createElement('div');
+            btn.className = 'card-interactive';
+            btn.style = `padding: 16px 24px; border-radius: 16px; background: rgba(0,0,0,0.02); display: flex; align-items: center; gap: 16px; cursor: pointer;`;
+            btn.innerHTML = `<span style="font-weight: 900; color: var(--text-light);">${String(i + 1).padStart(2, '0')}</span><h4 style="font-size: 16px; font-weight: 700;">${f.q}</h4>`;
+            btn.onclick = () => {
+                faqList.querySelectorAll('div').forEach(d => { d.style.background = 'rgba(0,0,0,0.02)'; d.style.borderColor = 'transparent'; });
+                btn.style.background = '#fff'; btn.style.borderColor = 'var(--primary)';
+                faqContent.innerHTML = `<div style="animation: fadeInUp 0.4s ease;"><h3 style="font-size: 32px; font-weight: 800; margin-bottom: 16px;">${f.q}</h3><p style="font-size: 18px; color: var(--text-muted);">${f.a}</p></div>`;
+            };
+            faqList.appendChild(btn);
+        });
+        faqList.firstChild.click();
+
+        // Marquee
+        const marquee1 = document.getElementById('marquee-1');
+        const marquee2 = document.getElementById('marquee-2');
+        const testimonialsMarkup = [...testimonials, ...testimonials].map(t => `
+            <div style="width: 380px; background: #fff; border-radius: 24px; padding: 24px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+                    <img src="${t.img}" style="width: 44px; height: 44px; border-radius: 12px;">
+                    <div><h5 style="margin: 0; font-size: 15px; font-weight: 800;">${t.name}</h5><p style="margin: 0; font-size: 11px; color: var(--text-muted); font-weight: 600;">${t.role}</p></div>
+                    <div style="margin-left: auto; padding: 4px 8px; background: var(--primary-10); border-radius: 6px; font-size: 10px; font-weight: 800; color: var(--primary);">${t.hike}</div>
+                </div>
+                <p style="font-size: 14px;">“${t.quote}”</p>
+            </div>
+        `).join('');
+        marquee1.innerHTML = testimonialsMarkup;
+        marquee2.innerHTML = testimonialsMarkup;
+
+        // Footer Content
+        document.getElementById('socials').innerHTML = [
+            { icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11.5067 5.75386C12.6512 5.75386 13.7489 6.20852 14.5582 7.01781C15.3675 7.8271 15.8221 8.92473 15.8221 10.0692V15.1039H12.9452V10.0692C12.9452 9.68774 12.7936 9.32186 12.5239 9.0521C12.2541 8.78234 11.8882 8.63078 11.5067 8.63078C11.1252 8.63078 10.7593 8.78234 10.4896 9.0521C10.2198 9.32186 10.0683 9.68774 10.0683 10.0692V15.1039H7.19135V10.0692C7.19135 8.92473 7.646 7.8271 8.45529 7.01781C9.26458 6.20852 10.3622 5.75386 11.5067 5.75386Z" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`, color: '#0A66C2' },
+            { icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M16.2114 4.61749C16.126 4.27615 15.952 3.9634 15.707 3.71083C15.462 3.45826 15.1547 3.27482 14.8161 3.17903C13.579 2.87695 8.6307 2.87695 8.6307 2.87695C8.6307 2.87695 3.68239 2.87695 2.44532 3.2078C2.10674 3.30359 1.79943 3.48703 1.55444 3.7396C1.30945 3.99217 1.13544 4.30492 1.05001 4.64626C0.823604 5.90172 0.712858 7.1753 0.719161 8.45099C0.711091 9.73629 0.821844 11.0196 1.05001 12.2845C1.1442 12.6152 1.3221 12.9161 1.56652 13.158C1.81094 13.3999 2.11362 13.5747 2.44532 13.6654C3.68239 13.9963 8.6307 13.9963 8.6307 13.9963C8.6307 13.9963 13.579 13.9963 14.8161 13.6654C15.1547 13.5696 15.462 13.3862 15.707 13.1336C15.952 12.881 16.126 12.5683 16.2114 12.227C16.436 10.9809 16.5468 9.71708 16.5422 8.45099C16.5503 7.16569 16.4396 5.8824 16.2114 4.61749Z" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.01243 10.8029L11.148 8.45099L7.01243 6.09911V10.8029Z" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`, color: '#FF0000' },
+            { icon: `<svg width="19" height="19" viewBox="0 0 19 19" fill="none"><path d="M15.0833 3.8868C14.3574 3.1538 13.4929 2.57261 12.5401 2.17709C11.5873 1.78157 10.5654 1.57963 9.53375 1.58305C5.21125 1.58305 1.68833 5.10597 1.68833 9.42847C1.68833 10.8139 2.0525 12.1597 2.73333 13.3472L1.625 17.4164L5.78125 16.3239C6.92917 16.9493 8.21958 17.2818 9.53375 17.2818C13.8562 17.2818 17.3792 13.7589 17.3792 9.43639C17.3792 7.33847 16.5638 5.36722 15.0833 3.8868ZM9.53375 15.9518C8.36208 15.9518 7.21417 15.6351 6.20875 15.0414L5.97125 14.8989L3.50125 15.5481L4.15833 13.1414L4 12.896C3.34889 11.8566 3.00323 10.655 3.0025 9.42847C3.0025 5.8343 5.93167 2.90513 9.52583 2.90513C11.2675 2.90513 12.9062 3.58597 14.1333 4.82097C14.741 5.42569 15.2226 6.14506 15.5501 6.93735C15.8776 7.72964 16.0446 8.57908 16.0413 9.43639C16.0571 13.0306 13.1279 15.9518 9.53375 15.9518ZM13.1121 11.0751C12.9142 10.9801 11.9483 10.5051 11.7742 10.4339C11.5921 10.3706 11.4654 10.3389 11.3308 10.5289C11.1962 10.7268 10.8242 11.1701 10.7133 11.2968C10.6025 11.4314 10.4838 11.4472 10.2858 11.3443C10.0879 11.2493 9.45458 11.0356 8.71042 10.3706C8.12458 9.84805 7.73667 9.2068 7.61792 9.00888C7.50708 8.81097 7.60208 8.70805 7.705 8.60513C7.79208 8.51805 7.90292 8.37555 7.99792 8.26472C8.09292 8.15388 8.1325 8.0668 8.19583 7.94013C8.25917 7.80555 8.2275 7.69472 8.18 7.59972C8.1325 7.50472 7.73667 6.53888 7.57833 6.14305C7.42 5.76305 7.25375 5.81055 7.135 5.80263H6.755C6.62042 5.80263 6.41458 5.85013 6.2325 6.04805C6.05833 6.24597 5.55167 6.72097 5.55167 7.6868C5.55167 8.65263 6.25625 9.5868 6.35125 9.71347C6.44625 9.84805 7.73667 11.8272 9.7 12.6743C10.1671 12.8801 10.5312 12.9989 10.8162 13.086C11.2833 13.2364 11.7108 13.2126 12.0513 13.1651C12.4313 13.1097 13.215 12.6901 13.3733 12.231C13.5396 11.7718 13.5396 11.3839 13.4842 11.2968C13.4288 11.2097 13.31 11.1701 13.1121 11.0751Z" fill="white"/></svg>`, color: '#25D366' }
+        ].map(s => `
+            <div style="width: 44px; height: 44px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='${s.color}20'; this.style.borderColor='${s.color}40';" onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(255,255,255,0.08)';">
+                ${s.icon}
+            </div>
+        `).join('');
+
+        // Footer Content
+        document.getElementById('footer-programs').innerHTML = ['Full-Stack Web', 'React Mastery', 'Node.js Backend', 'Mobile App'].map(l => `<p style="color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 12px; cursor: pointer;">${l}</p>`).join('');
+        document.getElementById('footer-events').innerHTML = ['Holi Offers', 'Workshops', 'Hackathons', 'Discord Hub'].map(l => `<p style="color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 12px; cursor: pointer;">${l}</p>`).join('');
+        document.getElementById('footer-company').innerHTML = ['About Stories', 'Scholarships', 'Mentors', 'Referrals'].map(l => `<p style="color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 12px; cursor: pointer;">${l}</p>`).join('');
+    </script>
+</body>
+
+</html>
